@@ -71,7 +71,7 @@ test('serializa flushes concorrentes com revisões consecutivas', async () => {
     fetch: async (url, options = {}) => {
       calls.push({ url, options });
       if (options.method === 'PATCH') {
-        const match = /revision=eq.(\\d+)/.exec(url);
+        const match = /revision=eq\\.(\\d+)/.exec(url);
         const expected = Number(match[1]);
         await new Promise((resolve) => setTimeout(resolve, 5));
         if (expected !== storedRevision) return { ok: true, status: 200, json: async () => [], text: async () => '' };
