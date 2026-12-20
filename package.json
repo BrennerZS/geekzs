@@ -1,10 +1,11 @@
 {
   "name": "geekzs",
   "version": "1.0.0",
-  "description": "Landing do GeekZS com IA real via OpenRouter ou API personalizada.",
+  "description": "GeekZS backend and web application.",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18"
