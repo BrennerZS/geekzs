@@ -63,3 +63,48 @@ test('bloqueia atualização quando a revisão já mudou', async () => {
 test('falha sem segredo de servidor', () => {
   assert.throws(() => createSupabaseStore({ url: 'https://example.supabase.co' }), /SERVICE_ROLE_KEY/);
 });
+
+test('serializa flushes concorrentes com revisões consecutivas', async () => {
+  let storedRevision = 3;
+  const calls = [];
+  const f = {
+    fetch: async (url, options = {}) => {
+      calls.push({ url, options });
+      if (options.method === 'PATCH') {
+        const match = /revision=eq.(\\d+)/.exec(url);
+        const expected = Number(match[1]);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        if (expected !== storedRevision) return { ok: true, status: 200, json: async () => [], text: async () => '' };
+        storedRevision++;
+        return { ok: true, status: 200, json: async () => [{ revision: storedRevision }], text: async () => '' };
+      }
+      return { ok: true, status: 200, json: async () => [{ payload: { users: [] }, revision: storedRevision }], text: async () => '' };
+    },
+  };
+  const store = await createSupabaseStore({ url: 'https://example.supabase.co', serviceRoleKey: 'server-secret', fetchImpl: f.fetch });
+  store.db.users.push({ id: 'first' });
+  const first = store.flush();
+  store.db.users.push({ id: 'second' });
+  const second = store.flush();
+  await Promise.all([first, second]);
+  assert.equal(store.revision(), 5);
+  assert.equal(calls.filter((call) => call.options.method === 'PATCH').length, 2);
+  assert.match(calls[2].url, /revision=eq.4/);
+});
+
+test('permite retry depois de falha temporária sem avançar revisão', async () => {
+  let failOnce = true;
+  const f = {
+    fetch: async (url, options = {}) => {
+      if (!options.method) return { ok: true, status: 200, json: async () => [{ payload: {}, revision: 2 }], text: async () => '' };
+      if (failOnce) { failOnce = false; return { ok: false, status: 503, json: async () => [], text: async () => 'temporário' }; }
+      return { ok: true, status: 200, json: async () => [{ revision: 3 }], text: async () => '' };
+    },
+  };
+  const store = await createSupabaseStore({ url: 'https://example.supabase.co', serviceRoleKey: 'server-secret', fetchImpl: f.fetch });
+  store.db.meta.retry = true;
+  await assert.rejects(store.flush(), /503/);
+  assert.equal(store.revision(), 2);
+  await store.flush();
+  assert.equal(store.revision(), 3);
+});
