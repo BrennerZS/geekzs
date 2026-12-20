@@ -196,3 +196,5 @@ Jornada da home com placas da marca (sem esferas), navbar com ícones proporcion
 
 ### Ainda não existe
 Eleição, skins e editor de avatar, download de capturas do site, notificações de pedido de amizade fora da própria tela, convite de amigo para servidor, mensagens em tempo real por WebSocket (continua consulta curta).
+
+- **Avaliação do site** (`#/sugestoes`): 1 a 5 estrelas e comentário opcional, uma avaliação por conta (editável). Média e contagem reais; sem avaliações mostra estado vazio. API: `GET/POST /api/ratings`.

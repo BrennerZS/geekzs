@@ -100,7 +100,18 @@ GZ.views.sugestoes = async (el, rest, alive) => {
   const form = h('form', { class: 'gcard vgap', novalidate: true, onsubmit: async (e) => { e.preventDefault(); try { await post('/api/feedback', { kind: kd.value, title: ti.value, body: bd.value }); ti.value = ''; bd.value = ''; toast('Enviado. Ela já aparece na lista e já tem o seu voto.'); draw(); } catch (er) { toast(er.message); } } }, h('h2', { class: 's2-h' }, 'Nova sugestão'), h('div', { class: 's2-row' }, kd, ti), bd, h('button', { class: 'btn btn-primary', type: 'submit' }, 'Enviar'));
   const sortSel = h('select', { class: 'inp', 'aria-label': 'Ordenar', style: { width: 'auto' }, onchange: (e) => { sort = e.target.value; draw(); } }, h('option', { value: 'votos' }, 'Mais votadas'), h('option', { value: 'novas' }, 'Mais novas'));
   const kindSel = h('select', { class: 'inp', 'aria-label': 'Tipo', style: { width: 'auto' }, onchange: (e) => { kind = e.target.value; draw(); } }, h('option', { value: '' }, 'Todos os tipos'), Object.entries(KIND).map(([k, v]) => h('option', { value: k }, v)));
-  wrap.replaceChildren(head('Sugestões', 'Ideias e problemas da comunidade. Vote no que você quer ver primeiro. A equipe responde e muda o status. Sugestão implementada rende 50 GC para quem escreveu.'), form, h('div', { class: 's2-row s2-filters' }, chips, kindSel, sortSel), list);
+  const rate = h('section', { class: 'gcard vgap', 'aria-label': 'Avaliação do GeekZS' });
+  let pick = 0;
+  async function drawRate() {
+    const r = await api('/api/ratings'); if (!alive() || !document.body.contains(rate)) return; if (!pick) pick = r.mine ? r.mine.stars : 0;
+    const ti = h('input', { class: 'inp', maxlength: '300', placeholder: 'Comentário (opcional)', 'aria-label': 'Comentário da avaliação', value: r.mine ? r.mine.text : '' });
+    const stars = h('div', { class: 's2-stars', role: 'radiogroup', 'aria-label': 'Nota de 1 a 5' }, [1, 2, 3, 4, 5].map((n) => h('button', { class: 's2-star' + (n <= pick ? ' on' : ''), type: 'button', role: 'radio', 'aria-checked': String(n === pick), 'aria-label': n + (n === 1 ? ' estrela' : ' estrelas'), onclick: () => { pick = n; drawRate(); } }, '★')));
+    const sum = r.count ? h('p', null, h('b', { class: 's2-avg' }, String(r.avg).replace('.', ',')), ' de 5 · ' + r.count + (r.count === 1 ? ' avaliação' : ' avaliações')) : h('p', { class: 'muted' }, 'Ainda não há avaliações. Seja a primeira pessoa.');
+    put(rate, h('h2', { class: 's2-h' }, 'Avalie o GeekZS'), sum, stars,
+      h('form', { class: 's2-row', novalidate: true, onsubmit: async (e) => { e.preventDefault(); if (!pick) return toast('Escolha de 1 a 5 estrelas.'); try { await post('/api/ratings', { stars: pick, text: ti.value }); toast(r.mine ? 'Avaliação atualizada.' : 'Obrigado pela avaliação!'); drawRate(); } catch (er) { toast(er.message); } } }, ti, h('button', { class: 'btn btn-primary', type: 'submit' }, r.mine ? 'Atualizar' : 'Enviar avaliação')),
+      r.recent.length ? h('ul', { class: 'plain s2-list' }, r.recent.map((x) => h('li', { class: 's2-thread' }, h('p', null, h('b', null, x.name), ' · ', h('span', { class: 's2-ratestars', 'aria-label': x.stars + ' de 5' }, '★'.repeat(x.stars)), ': ', x.text)))) : null);
+  }
+  wrap.replaceChildren(head('Sugestões e avaliação', 'Avalie o site, mande ideias e vote no que você quer ver primeiro. A equipe responde e muda o status. Sugestão implementada rende 50 GC para quem escreveu.'), rate, form, h('div', { class: 's2-row s2-filters' }, chips, kindSel, sortSel), list);
   const card = (f) => {
     const isOpen = open === f.id; const box = h('article', { class: 'gcard s2-fb' + (isOpen ? ' open' : '') });
     const vote = h('button', { class: 's2-vote', type: 'button', 'aria-pressed': String(f.voted), 'aria-label': (f.voted ? 'Remover voto de ' : 'Votar em ') + f.title + ', ' + f.votes + ' votos', onclick: act(async () => { await post('/api/feedback/' + f.id + '/vote'); draw(); }) }, h('span', { 'aria-hidden': 'true' }, '▲'), h('b', null, String(f.votes)));
@@ -122,6 +133,6 @@ GZ.views.sugestoes = async (el, rest, alive) => {
     chips.replaceChildren(...[['', 'Todas (' + r.total + ')'], ...Object.entries(STATUS).map(([k, v]) => [k, v + ' (' + (r.count[k] || 0) + ')'])].map(([k, t]) => h('button', { class: 'chip' + (st === k ? ' on' : ''), type: 'button', 'aria-pressed': String(st === k), onclick: () => { st = k; draw(); } }, t)));
     list.replaceChildren(...(r.items.length ? r.items.map(card) : [h('div', { class: 'gcard' }, h('p', { class: 'muted' }, st || kind ? 'Nada com esses filtros.' : 'Nenhuma sugestão ainda. Escreva a primeira acima.'))]));
   }
-  await draw(); return { unmount: every(20000, () => { if (!open && !document.activeElement?.closest('form')) return draw(); }) };
+  await Promise.all([draw(), drawRate()]); return { unmount: every(20000, () => { if (!open && !document.activeElement?.closest('form')) return draw(); }) };
 };
 })();

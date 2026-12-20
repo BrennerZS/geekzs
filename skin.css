@@ -652,3 +652,7 @@ a.s2-srv:hover,a.s2-srv:focus-visible{transform:translateY(-2px);border-color:va
 .s2-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 @media (max-width:820px){.s2-srv{flex-wrap:wrap}.s2-srv>.btn{margin-left:62px}}
 .s2-chat{grid-template-columns:minmax(0,1fr)}.s2-chat .lv-form{padding:0;border-top:0}
+
+.s2-stars{display:flex;gap:4px}.s2-star{min-width:44px;min-height:44px;font-size:1.7rem;line-height:1;background:none;border:1px solid var(--line2);border-radius:12px;color:var(--line2);cursor:pointer;transition:transform var(--t-fast,.15s) var(--ez,ease),color var(--t-fast,.15s)}
+.s2-star.on{color:var(--pink);border-color:var(--pink)}.s2-star:hover{transform:scale(1.08)}.s2-avg{font-size:1.6rem}.s2-ratestars{color:var(--pink)}
+@media (prefers-reduced-motion:reduce){.s2-star{transition:none}}
