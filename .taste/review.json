@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "verdict": "repair",
+  "summary": "As duas capturas estão completas, mas ainda mostram a página promocional em vez da tela operacional Início. Persistem falhas de conteúdo, navegação mobile, áreas de toque e estilo. TasteCode DOM audit found 2 blocking accessibility groups.",
+  "findings": [
+    {
+      "id": "default_dashboard_not_rendered",
+      "severity": "blocking",
+      "area": "desktop 1440×1000 e mobile 390×844",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "Em ambas as capturas, a primeira tela mostra “Descubra o GeekZS”, não o resumo de Arena previsto. Não aparecem as métricas, a atividade recente, a ação “Abrir arena” nem os painéis de comunidade e atalhos. O título promocional domina a leitura; há um único h1 em cada captura.",
+      "repair": "Corrigir a seleção ou renderização da rota inicial para exibir a home operacional prevista, com os registros locais, métricas e ação principal."
+    },
+    {
+      "id": "marketing_sections_in_app_screen",
+      "severity": "blocking",
+      "area": "desktop 1440×1000 e mobile 390×844",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "As capturas incluem hero promocional, tour, divulgação de módulos, preços e rodapé institucional. Esses blocos não pertencem à tela operacional.",
+      "repair": "Remover a página promocional da rota inicial e renderizar o workspace definido no blueprint."
+    },
+    {
+      "id": "mobile_navigation_not_folded",
+      "severity": "blocking",
+      "area": "mobile 390×844",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "A captura mantém cabeçalho com busca e menu, seguido de navegação horizontal recortada. Não mostra a barra inferior com cinco destinos prevista para celular.",
+      "repair": "Aplicar o padrão mobile do shell operacional: barra inferior com cinco destinos rotulados e demais rotas em navegação acessível."
+    },
+    {
+      "id": "desktop_interactive_targets_too_small",
+      "severity": "major",
+      "area": "desktop 1440×1000",
+      "evidenceType": "automated",
+      "confidence": "high",
+      "evidence": "A auditoria registra `#seek` em 30×44 px e seis botões de capítulo com 40 px de altura, todos abaixo do mínimo de 44×44 px.",
+      "repair": "Ajustar as caixas de interação compartilhadas para no mínimo 44×44 px."
+    },
+    {
+      "id": "mobile_interactive_targets_too_small",
+      "severity": "major",
+      "area": "mobile 390×844",
+      "evidenceType": "automated",
+      "confidence": "high",
+      "evidence": "A auditoria registra a marca de navegação em 123×34 px, `#seek` em 30×44 px e quatro botões de capítulo em 40 px de altura; o quarto está parcialmente cortado.",
+      "repair": "Corrigir as áreas de toque compartilhadas e o recorte da navegação, garantindo pelo menos 44×44 px para cada alvo visível."
+    },
+    {
+      "id": "promotional_blank_band",
+      "severity": "major",
+      "area": "desktop 1440×1000 e mobile 390×844",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "Há grandes faixas vazias entre o bloco “Ligue e entre” ou o destaque de eventos e as seções seguintes. As capturas mostram o documento inteiro, portanto o espaço está no conteúdo capturado.",
+      "repair": "Retirar a seção promocional espaçada da rota inicial e manter apenas blocos operacionais com conteúdo."
+    },
+    {
+      "id": "chrome_color_and_effects",
+      "severity": "major",
+      "area": "desktop 1440×1000 e mobile 390×844",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "Laranja aparece repetidamente na navegação, botões e ícones em quadrados coloridos; há botões em gradiente, brilho decorativo e navegação translúcida. A série de dados com a cor principal não aparece, então o movimento do estilo não está representado.",
+      "repair": "Renderizar o shell operacional com superfícies opacas e cromado neutro; reservar o acento para dados e sinais de mudança e remover gradientes, brilhos e caixas coloridas de ícones."
+    },
+    {
+      "id": "interactive_target_size",
+      "severity": "blocking",
+      "area": "Interaction targets",
+      "evidenceType": "automated",
+      "confidence": "high",
+      "evidence": "13 visible interactive targets below 44x44 CSS px. 1440px #seek (Posição no tour): 30x44; 1440px #chapters > li:nth-of-type(1) > button (1 · Boas-vindas): 118.0625x40; 1440px #chapters > li:nth-of-type(2) > button (2 · IA): 60.703125x40; 1440px li:nth-of-type(3) > button (3 · Comunidade): 122.46875x40; 1440px #chapters > li:nth-of-type(4) > button (4 · GCoins): 91.375x40",
+      "repair": "Make every visible interactive target at every reviewed viewport at least 44x44 CSS px."
+    }
+  ]
+}

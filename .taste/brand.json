@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "foundation": {
+    "strategy": "extend",
+    "existingAssets": [
+      "skin.css: identidade arcade noir existente",
+      "app.css: estilos-base do produto",
+      "assets/icon-192.png",
+      "assets/icon-512.png"
+    ],
+    "assetActions": [
+      {
+        "asset": "skin.css",
+        "action": "evolve",
+        "reason": "Preservar a identidade GeekZS e adequá-la à direção visual explicitamente solicitada."
+      },
+      {
+        "asset": "app.css",
+        "action": "preserve",
+        "reason": "Manter a base de estilos e a arquitetura existentes."
+      },
+      {
+        "asset": "assets/icon-192.png",
+        "action": "preserve",
+        "reason": "Ícone de marca existente no projeto."
+      },
+      {
+        "asset": "assets/icon-512.png",
+        "action": "preserve",
+        "reason": "Ícone de marca existente no projeto."
+      }
+    ],
+    "lockedDecisions": [
+      "Nome GeekZS e os ícones de marca existentes.",
+      "Paleta solicitada: #050507, #101116, #FF781F, #39E58C, #F5F5F7 e cinzas secundários.",
+      "Identidade premium de tecnologia e gaming, com superfícies glass seletivas e refinadas.",
+      "Manter telas, arquitetura e funcionalidades existentes; a ficha desta etapa determina os tokens e a estrutura de uma interface operacional.",
+      "Sem imagens, vozes ou arquivos de mídia inventados."
+    ],
+    "assumptions": [
+      "Nenhuma referência visual anexada nesta etapa; aplicar a direção textual do usuário e os assets de marca existentes.",
+      "Como a ficha determina um workspace/home operacional, adotar a tela inicial de atividade GeekZS como contexto desta base visual, preservando termos e dados efetivamente disponíveis no produto.",
+      "Cinzas, cores de status e demais funções de cor serão adaptados para manter legibilidade, contraste de texto e uso contido de acentos."
+    ]
+  },
+  "creativeDirection": {
+    "summary": "Geist é a face tipográfica da interface; o laranja elétrico GeekZS aparece com parcimônia no dado principal, enquanto o cromo permanece neutro em preto profundo e grafite.",
+    "traits": [
+      {
+        "quality": "Tecnologia premium com superfícies seletivamente translúcidas",
+        "boundary": "não glass em todos os componentes"
+      },
+      {
+        "quality": "Energia de gaming controlada",
+        "boundary": "não excesso de neon ou decoração sem função"
+      },
+      {
+        "quality": "Informação operacional legível",
+        "boundary": "não uma landing page promocional"
+      }
+    ],
+    "productiveTension": "Conciliar a identidade escura e energética pedida para GeekZS com a leitura clara e contida de um workspace operacional.",
+    "signatureDevice": {
+      "description": "Ledger de atividade GeekZS: sequência compacta de batalhas e variações de ELO ligada ao resumo da arena.",
+      "status": "candidate",
+      "invariants": [
+        "Usar nomes e registros existentes do GeekZS.",
+        "Manter números tabulares e mudanças explicitamente assinadas.",
+        "Usar laranja somente na série principal ou em uma mudança relevante, nunca na navegação."
+      ]
+    },
+    "restraint": "Reservar transparência e profundidade às superfícies flutuantes e painéis que se beneficiam delas; manter conteúdo e cromo estáveis, planos e legíveis.",
+    "avoid": [
+      "Efeitos decorativos sem função",
+      "Gradientes aleatórios",
+      "Neon excessivo",
+      "Dados, retratos, falas ou mídia inventados",
+      "Cartões promocionais e seções de marketing"
+    ]
+  },
+  "colorPalette": [
+    {
+      "name": "ground",
+      "value": "#050507",
+      "usage": "Fundo preto profundo, conforme a paleta explicitamente solicitada."
+    },
+    {
+      "name": "surface",
+      "value": "#101116",
+      "usage": "Superfície principal grafite, opaca para leitura prolongada."
+    },
+    {
+      "name": "raised",
+      "value": "#18191F",
+      "usage": "Superfície secundária um passo acima do grafite."
+    },
+    {
+      "name": "border",
+      "value": "#303139",
+      "usage": "Contorno estrutural sutil em superfícies escuras."
+    },
+    {
+      "name": "rule",
+      "value": "#24252C",
+      "usage": "Divisórias discretas em listas e tabelas."
+    },
+    {
+      "name": "control",
+      "value": "#55565F",
+      "usage": "Contorno de controles, com contraste suficiente para indicar interação."
+    },
+    {
+      "name": "text",
+      "value": "#F5F5F7",
+      "usage": "Texto principal, conforme a paleta solicitada."
+    },
+    {
+      "name": "muted",
+      "value": "#B4B4BC",
+      "usage": "Texto secundário legível sobre grafite."
+    },
+    {
+      "name": "accent",
+      "value": "#141414",
+      "usage": "Ação primária near-black da ficha, adaptada para esta interface escura como botão claro #F5F5F7 com texto #050507 para manter contraste."
+    },
+    {
+      "name": "positive",
+      "value": "#39E58C",
+      "usage": "Sinal positivo solicitado; reservar para marca pequena de mudança, não texto pequeno em fundo escuro."
+    },
+    {
+      "name": "negative",
+      "value": "#FF781F",
+      "usage": "Sinal de mudança negativa em uso pontual; evitar repetição como decoração."
+    },
+    {
+      "name": "warning",
+      "value": "#FFB35C",
+      "usage": "Aviso pontual; usar texto escuro em fundo claro de aviso."
+    },
+    {
+      "name": "chart-1",
+      "value": "#FF781F",
+      "usage": "Laranja elétrico da marca na série principal de dados, mantendo sua presença abaixo de 1%."
+    },
+    {
+      "name": "chart-2",
+      "value": "#8A8A8F",
+      "usage": "Série de comparação e trecho pós-cursor em cinza."
+    },
+    {
+      "name": "chart-3",
+      "value": "#F5F5F7",
+      "usage": "Série neutra em branco quando necessário; sem uma segunda cor de destaque."
+    },
+    {
+      "name": "pill-positive-bg",
+      "value": "#153B2B",
+      "usage": "Fundo discreto para estado positivo."
+    },
+    {
+      "name": "pill-positive-ink",
+      "value": "#B9F6D6",
+      "usage": "Texto positivo legível no fundo escuro."
+    },
+    {
+      "name": "pill-negative-bg",
+      "value": "#402417",
+      "usage": "Fundo discreto para estado negativo."
+    },
+    {
+      "name": "pill-negative-ink",
+      "value": "#FFD5B5",
+      "usage": "Texto negativo legível no fundo escuro."
+    },
+    {
+      "name": "pill-warning-bg",
+      "value": "#40321D",
+      "usage": "Fundo discreto para aviso."
+    },
+    {
+      "name": "pill-warning-ink",
+      "value": "#FFE4B8",
+      "usage": "Texto de aviso legível no fundo escuro."
+    },
+    {
+      "name": "pill-neutral-bg",
+      "value": "#24252C",
+      "usage": "Fundo de estado neutro."
+    },
+    {
+      "name": "pill-neutral-ink",
+      "value": "#D0D0D5",
+      "usage": "Texto de estado neutro."
+    }
+  ],
+  "typefaces": [
+    {
+      "family": "Geist",
+      "source": "Google Fonts",
+      "roles": [
+        "interface"
+      ],
+      "weights": [
+        400,
+        500,
+        700
+      ]
+    },
+    {
+      "family": "Geist Mono",
+      "source": "Google Fonts",
+      "roles": [
+        "IDs e chaves"
+      ],
+      "weights": [
+        400
+      ]
+    }
+  ],
+  "interfaceDirection": "Rail de ícones de 55px no desktop, com marca GeekZS existente, ícones de contorno acessíveis com nomes e tooltips, grupos separados por linhas e utilidades no rodapé. No celular, rail vira barra inferior de quatro ou cinco destinos com rótulos curtos. Interface operacional escura com baixa densidade, linhas de 44px, controles de 36px e intervalos de 12px. Usar Geist 400, 500 e 700; peso 700 apenas para figuras monetárias. Números tabulares em KPIs e tabelas. Rótulos em frase, 12px cinza com contraste legível. Pílulas de estado usam os pares definidos. Hover, foco, selecionado e desabilitado devem ser distinguíveis e acessíveis; superfícies glass ficam limitadas a menus, modais e avisos flutuantes.",
+  "designTokens": {
+    "typeScale": {
+      "display": "24px",
+      "h1": "24px",
+      "h2": "16px",
+      "h3": "30px",
+      "body": "14px",
+      "small": "12px",
+      "label": "12px"
+    },
+    "radius": {
+      "scale": [
+        "6px",
+        "8px"
+      ],
+      "pill": "999px"
+    },
+    "spacing": {
+      "section": "24px",
+      "gutter": "12px",
+      "stack": "12px"
+    },
+    "buttons": {
+      "primary": "Botão claro #F5F5F7 com texto #050507, altura visual de 36px, caixa de interação mínima de 44px.",
+      "secondary": "Preenchimento grafite #101116 com contorno de controle de 1px, texto claro e altura visual de 36px."
+    },
+    "surfaces": "Fundo #050507, painéis #101116 e superfícies elevadas #18191F. Usar contornos neutros discretos ou um passo tonal, sem sombra em repouso. Transparência e sombras suaves somente em elementos realmente flutuantes."
+  },
+  "imageDirection": {
+    "summary": "Mostrar imagens reais do produto apenas quando existirem e forem necessárias à identificação de personagens ou itens; não usar imagens decorativas.",
+    "subjects": [
+      "Ícones de marca GeekZS existentes.",
+      "Retratos e assets de personagens e equipamentos existentes, após inventário e verificação."
+    ],
+    "treatment": "Usar arquivos locais existentes; deixar ausências sem imagem em vez de criar substitutos fictícios.",
+    "avoid": [
+      "Fotografia de stock",
+      "Retratos ou ilustrações inventadas",
+      "Arte decorativa sem relação com produto"
+    ]
+  },
+  "motionDirection": {
+    "summary": "Movimento comunica feedback e mudança de estado; nenhuma região de leitura realiza entrada automática.",
+    "principles": [
+      "Confirmar pressionamento; ao ativar botão, relacionar ação ao estado do botão; 120–180ms com ease-out claro.",
+      "Indicar foco e hover; ao mover ponteiro ou foco, relacionar controle ao estado interativo; 120–180ms com ease-out claro.",
+      "Mudar destino; ao navegar, relacionar rail e conteúdo à seleção atual; 160–220ms com ease-out claro.",
+      "Atualizar seleção de dados; ao mudar filtro ou período, relacionar controle e resultado sem alterar escala ou identidade das linhas; 160–220ms com ease-out claro.",
+      "Respeitar movimento reduzido; ao ativar preferência, aplicar imediatamente o mesmo estado final e preservar operação."
+    ],
+    "avoid": [
+      "Revelações automáticas de seções",
+      "Movimento contínuo decorativo",
+      "Efeitos de ataque sem asset e contexto de jogo reais"
+    ]
+  },
+  "voice": {
+    "summary": "Português direto com vocabulário real do GeekZS: Arena, batalha, lutador, ranking, GCoins, comunidade, suporte e configurações. Estados curtos e específicos descrevem o que ocorreu.",
+    "avoid": [
+      "Rótulos genéricos como Items, Records ou Status",
+      "Afirmações de integração ou sucesso sem evidência",
+      "Mensagens falsas para ocultar erro"
+    ]
+  }
+}

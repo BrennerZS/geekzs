@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "assets/icon-192.png",
+      "kind": "icon",
+      "status": "existing",
+      "purpose": "Marca GeekZS usada no topo do rail.",
+      "requirements": [
+        "Preservar o arquivo de marca existente."
+      ],
+      "role": "logo",
+      "sectionIds": [
+        "shell"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "Ícone quadrado existente, sem recorte, com o símbolo centralizado.",
+      "source": {
+        "kind": "project",
+        "reference": "assets/icon-192.png",
+        "license": "Arquivo existente do projeto."
+      },
+      "destination": "assets/icon-192.png"
+    },
+    {
+      "id": "Geist",
+      "kind": "font",
+      "status": "needed",
+      "purpose": "Família tipográfica da interface nos pesos 400, 500 e 700.",
+      "requirements": [
+        "Baixar o arquivo variável oficial e a licença OFL para assets/fonts/.",
+        "Verificar assinatura TTF e Content-Type após o download; a tentativa de conexão falhou nesta sessão."
+      ],
+      "role": "font",
+      "sectionIds": [
+        "shell",
+        "home-greeting",
+        "arena-activity",
+        "community-activity",
+        "account-shortcuts"
+      ],
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/google/fonts/tree/main/ofl/geist",
+        "license": "SIL Open Font License, arquivo OFL.txt no diretório oficial Google Fonts."
+      },
+      "destination": "assets/fonts/Geist[wght].ttf"
+    },
+    {
+      "id": "Geist Mono",
+      "kind": "font",
+      "status": "needed",
+      "purpose": "Tipografia monoespaçada somente para IDs e chaves.",
+      "requirements": [
+        "Baixar o arquivo variável oficial e a licença OFL para assets/fonts/.",
+        "Verificar assinatura TTF e Content-Type após o download; a tentativa de conexão falhou nesta sessão."
+      ],
+      "role": "font",
+      "sectionIds": [
+        "shell",
+        "arena-activity"
+      ],
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/google/fonts/tree/main/ofl/geistmono",
+        "license": "SIL Open Font License, arquivo OFL.txt no diretório oficial Google Fonts."
+      },
+      "destination": "assets/fonts/GeistMono[wght].ttf"
+    }
+  ]
+}

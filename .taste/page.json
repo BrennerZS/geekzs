@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "page": {
+    "title": "Início",
+    "route": "/",
+    "description": "Atividade recente e atalhos da comunidade GeekZS."
+  },
+  "architecture": {
+    "contract": "O que posso retomar agora no GeekZS?",
+    "mode": "operate_monitor",
+    "novelty": "medium",
+    "grid": "Coluna central de 1100px em grade de 12 colunas: 12 × 77px + 11 × 16px = 1100px; centralizada na área do conteúdo ao lado do rail.",
+    "signatureRule": "Ledger da Arena: mostrar batalhas e variações de ELO em sequência, com laranja GeekZS reservado à série principal de atividade e ao sinal de mudança relevante.",
+    "rhythm": "Baixa densidade; cartões de 63px, intervalos de 8px dentro dos painéis, padding de 16px nos cartões e 20px nos painéis, texto de 14px."
+  },
+  "navigation": [
+    {
+      "label": "Início",
+      "target": "#/"
+    },
+    {
+      "label": "Arena",
+      "target": "#/arena"
+    },
+    {
+      "label": "Chat",
+      "target": "#/chat"
+    },
+    {
+      "label": "Buscar",
+      "target": "#/buscar"
+    },
+    {
+      "label": "Comunidade",
+      "target": "#/comunidade"
+    },
+    {
+      "label": "Wiki",
+      "target": "#/wiki"
+    },
+    {
+      "label": "Ranking",
+      "target": "#/ranking"
+    },
+    {
+      "label": "Conta",
+      "target": "#/conta"
+    },
+    {
+      "label": "Administração",
+      "target": "#/admin"
+    }
+  ],
+  "navigationDesign": {
+    "layoutCase": "app-shell",
+    "layout": "Rail de ícones de 55px no desktop, com a marca GeekZS no topo, destinos reais com nomes acessíveis e tooltips, divisórias entre grupos e utilidades no rodapé. O produto e o escopo da comunidade aparecem junto à marca; item ativo marcado em neutro.",
+    "behavior": [
+      "Cada destino abre sua própria tela e atualiza o estado ativo; a rota atual não é um link âncora.",
+      "Administração respeita permissões existentes."
+    ],
+    "transformation": {
+      "compact": "Em até 640px, rail vira barra inferior com cinco destinos rotulados: Início, Arena, Chat, Buscar e Comunidade. Os demais destinos ficam em uma lista acessível.",
+      "medium": "De 641 a 1100px, rail permanece compacto; conteúdo ocupa a largura restante com painéis empilhados se ficarem abaixo de 340px.",
+      "expanded": "A partir de 1101px, rail fixo de 55px e coluna central fluida de até 1100px."
+    }
+  },
+  "sections": [
+    {
+      "id": "shell",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-shell"
+      ],
+      "purpose": "Reconhecer o produto e acessar as áreas de trabalho da comunidade.",
+      "userQuestion": "Que produto e espaço estou usando?",
+      "stage": "orient",
+      "dependencies": [],
+      "evidence": [
+        "Marca GeekZS e ícones locais do projeto: assets/icon-192.png e assets/icon-512.png.",
+        "Destinos existentes no projeto incluem Arena, Chat, Buscar, Comunidade, Wiki, Ranking, Conta e Administração."
+      ],
+      "copy": {
+        "heading": "GeekZS",
+        "body": [
+          "Comunidade"
+        ],
+        "callsToAction": []
+      },
+      "layout": "Rail de 55px alinhado ao ground escuro; marca existente no topo, ícones de contorno acessíveis em pitch de 34–49px, divisórias de 20px e utilidades no rodapé. Uma h1 por tela no canvas; marca e escopo no rail.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "state_change",
+        "behavior": "Atualizar o destino ativo quando a rota muda; sem transição de entrada.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "Aplicar a seleção imediatamente."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "assets/icon-192.png"
+      ],
+      "transformation": {
+        "compact": "Barra inferior com cinco destinos e rótulos curtos; demais rotas disponíveis em navegação acessível.",
+        "medium": "Manter rail compacto e ampliar o canvas; tooltips e nomes acessíveis permanecem disponíveis.",
+        "expanded": "Rail fixo com marca, grupos de destinos e utilidades."
+      }
+    },
+    {
+      "id": "home-greeting",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Identificar a página inicial e indicar a atividade registrada que merece atenção.",
+      "userQuestion": "O que posso retomar agora no GeekZS?",
+      "stage": "orient",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "Nome e vocabulário GeekZS verificados no projeto.",
+        "Registro local da batalha mais recente disponível em data/db.json."
+      ],
+      "copy": {
+        "heading": "Início",
+        "body": [
+          "A batalha registrada terminou em derrota, com −14 ELO."
+        ],
+        "callsToAction": [
+          {
+            "label": "Abrir arena",
+            "target": "#/arena"
+          }
+        ]
+      },
+      "layout": "Primeiro bloco no topo da coluna, título h1 de 24px e finding em uma linha, alinhados à grade. A ação primária Abrir arena fica ao lado do título. Abaixo, faixa de quatro métricas em um único contêiner dividido por linhas: batalhas, vitórias, derrotas e saldo de ELO. Calcular valores dos registros locais; exibir 1 batalha, 0 vitórias, 1 derrota e −14 ELO no conjunto atual. Zeros em cinza, números tabulares. Sample data aparece uma vez em aviso discreto na primeira vista.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Atualizar métricas da faixa a partir do conjunto local ao trocar o escopo de dados, mantendo alinhamento e leitura estáveis.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "Atualizar valores imediatamente."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Margens de 16px; título de 24px, ação primária visível e métricas em grade 2×2. A faixa não causa rolagem lateral.",
+        "medium": "Canvas fluido; métricas em quatro colunas quando cada uma tiver ao menos 150px, caso contrário em duas linhas equilibradas.",
+        "expanded": "Coluna central de 1100px; finding e ação no cabeçalho, seguida pela faixa dividida de quatro métricas."
+      }
+    },
+    {
+      "id": "arena-activity",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Ver resultados recentes da Arena e decidir se inicia outra batalha.",
+      "userQuestion": "Quais batalhas foram registradas recentemente?",
+      "stage": "act",
+      "dependencies": [
+        "home-greeting"
+      ],
+      "evidence": [
+        "data/db.json contém batalha com vencedor, turnos, variação de ELO e timestamp."
+      ],
+      "copy": {
+        "heading": "Arena recente",
+        "body": [
+          "Amostra local: uma batalha, 5 turnos e −14 ELO; derrota do jogador."
+        ],
+        "callsToAction": [
+          {
+            "label": "Abrir arena",
+            "target": "#/arena"
+          },
+          {
+            "label": "Ver batalhas",
+            "target": "#/arena"
+          }
+        ]
+      },
+      "layout": "Painel de 9 colunas no primeiro bloco inferior, com título, contagem derivada e link Ver batalhas no cabeçalho. Lista compacta de até quatro batalhas, linhas de 63px; cada linha mostra lutadores, resultado, turnos e variação de ELO. Mudança negativa recebe sinal pequeno; números tabulares e alinhados. Estados vazio, zero, carregando e erro preservam moldura e cabeçalho.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Busca e ordenação, quando disponíveis na tela completa, atualizam os registros sem trocar a identidade das linhas.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "Atualizar a lista imediatamente."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Painel em largura total; cada batalha vira linha de duas linhas, com lutadores e resultado primeiro e turnos, ELO e data na segunda.",
+        "medium": "Painel ocupa a largura disponível; dados secundários passam para sublinha se a largura ficar abaixo de 560px.",
+        "expanded": "Painel de 9 colunas, alinhado com a coluna de atalhos de 3 colunas."
+      }
+    },
+    {
+      "id": "community-activity",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Acompanhar publicações recentes da comunidade.",
+      "userQuestion": "Há publicações recentes para acompanhar?",
+      "stage": "continue",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "data/db.json contém coleção local de publicações, atualmente vazia."
+      ],
+      "copy": {
+        "heading": "Comunidade",
+        "body": [
+          "Sample data. Nenhuma publicação registrada neste conjunto local."
+        ],
+        "callsToAction": [
+          {
+            "label": "Abrir comunidade",
+            "target": "#/comunidade"
+          }
+        ]
+      },
+      "layout": "Painel de 6 colunas com título e link no cabeçalho. Lista de até quatro publicações quando houver registros; estado vazio mantém o painel e mostra uma frase curta. Linhas de 63px, sem cartões aninhados desnecessários.",
+      "motion": {
+        "purpose": "none",
+        "trigger": "none",
+        "behavior": "Região de leitura estática, sem movimento automático.",
+        "durationMs": 0,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "Manter conteúdo estático."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Painel ocupa a largura total e segue o painel da Arena; publicações usam linhas de duas linhas.",
+        "medium": "Painel ocupa largura total abaixo de 680px; em largura maior, compartilha linha com a Arena.",
+        "expanded": "Painel de 6 colunas ao lado da Arena, com borda inferior alinhada e altura determinada pelo conteúdo."
+      }
+    },
+    {
+      "id": "account-shortcuts",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Retomar tarefas pessoais disponíveis no produto.",
+      "userQuestion": "Onde acesso minha conta e minhas ferramentas?",
+      "stage": "continue",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "Rotas Conta e Chat existentes no projeto GeekZS."
+      ],
+      "copy": {
+        "heading": "Acessos rápidos",
+        "body": [
+          "Conta e Chat"
+        ],
+        "callsToAction": [
+          {
+            "label": "Abrir conta",
+            "target": "#/conta"
+          },
+          {
+            "label": "Abrir chat",
+            "target": "#/chat"
+          },
+          {
+            "label": "Buscar",
+            "target": "#/buscar"
+          }
+        ]
+      },
+      "layout": "Painel de 3 colunas com atalhos em linhas de 63px, sem métricas duplicadas. Destinos correspondem a rotas existentes; controles mantêm estados de foco, hover e desabilitado.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "Ao ativar um atalho, navegar para sua rota e atualizar a seleção do rail.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "Navegar imediatamente."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Atalhos em uma lista de linhas de duas linhas, após os painéis de atividade.",
+        "medium": "Painel de atalhos empilha abaixo dos blocos se sua largura cair abaixo de 340px.",
+        "expanded": "Painel de 3 colunas ao lado da Comunidade, alinhado pela grade."
+      }
+    }
+  ],
+  "responsive": [
+    "Aos 390px, conteúdo usa margens de 16px e não rola horizontalmente; rail vira barra inferior com cinco destinos rotulados.",
+    "Alvos interativos têm área mínima de 44×44px, inclusive quando o controle visual mede 36px.",
+    "Entre 641 e 1100px, a navegação continua compacta e blocos estreitos empilham sem deixar células órfãs.",
+    "Respeitar movimento reduzido; não usar animações de entrada."
+  ],
+  "interactions": [
+    "Abrir arena navega para #/arena; cada destino do rail abre sua própria rota e mostra seleção ativa.",
+    "Atalhos de conta, chat, busca e comunidade navegam para as rotas existentes.",
+    "Usar teclado para operar navegação e controles; oferecer foco visível e nomes acessíveis para ícones.",
+    "Linhas acionáveis e controles mostram estados de hover, foco, selecionado e desabilitado."
+  ],
+  "acceptanceCriteria": [
+    "Renderizar a visão geral a partir de registros locais; identificar a amostra com um aviso discreto 'Sample data' por vista, sem alegar sincronização ao vivo.",
+    "Inventário esperado do conjunto existente: usuários com nome, cargo, saldo em GCoins, XP, ELO, vitórias, derrotas e empates; batalhas com lutadores, vencedor, turnos, delta de ELO e timestamp; auditoria com ator, ação, alvo, detalhe e timestamp.",
+    "Conjunto atual inclui 3 contas, 1 batalha, 4 registros de ledger, 1 ticket e 0 publicações; auditoria contém múltiplas alterações.",
+    "Para a batalha atual, o vencedor é o bot: resultado derrota do jogador, total de batalhas 1, turnos 5 e saldo de ELO −14. Derivar vitórias, derrotas e saldo dos registros visíveis, sem inferir partidas ausentes.",
+    "Todo número tem unidade ou rótulo; zeros reais aparecem como 0 e valores ausentes como traço cinza.",
+    "Cada bloco preserva cabeçalho e moldura nos estados vazio, zero, carregando e erro. Loading usa barras estáticas do tamanho do valor; erro local informa brevemente a falha e oferece Tentar novamente.",
+    "Aos 1440×900, mostrar o título, finding e ação, faixa de métricas, título e primeira linha da Arena, além dos cabeçalhos e primeiros registros ou estado vazio dos demais painéis.",
+    "No celular, manter navegação recolhida na barra inferior e evitar rolagem lateral; listas permanecem legíveis em linhas de duas linhas.",
+    "Não apresentar pessoas, imagens, vozes, integrações ou resultados como reais sem confirmação nos dados e assets do projeto."
+  ]
+}
